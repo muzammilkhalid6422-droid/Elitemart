@@ -1,0 +1,253 @@
+.help-desk {
+  position: fixed;
+  z-index: 85;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+  pointer-events: none;
+  color: #e9f3ff;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+body:has(.help-desk) :is(.user-home-toast, .product-detail-toast) {
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 56px);
+}
+
+.help-desk-launcher,
+.help-desk-panel {
+  pointer-events: auto;
+}
+
+.help-desk-launcher,
+.help-desk-compose button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #7dd3fc80;
+  background: linear-gradient(135deg, #075985, #1d4ed8);
+  color: #fff;
+  cursor: pointer;
+}
+
+.help-desk-launcher {
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 999px;
+  box-shadow: 0 12px 30px #02061799;
+  font-weight: 750;
+}
+
+.help-desk-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(390px, calc(100vw - max(16px, env(safe-area-inset-right)) - max(16px, env(safe-area-inset-left))));
+  height: min(540px, calc(100dvh - max(16px, env(safe-area-inset-bottom)) - 68px));
+  overflow: hidden;
+  border: 1px solid #7dd3fc40;
+  border-radius: 20px;
+  background: #101b2e;
+  box-shadow: 0 16px 56px #020617b3;
+}
+
+.help-desk-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border-bottom: 1px solid #7dd3fc33;
+  background: linear-gradient(115deg, #123252, #172448);
+}
+
+.help-desk-mark,
+.help-desk-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 12px;
+}
+
+.help-desk-mark {
+  width: 42px;
+  height: 42px;
+  background: #38bdf829;
+  color: #a5f3fc;
+}
+
+.help-desk-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.help-desk-heading h2 {
+  color: #f8fafc;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.help-desk-heading p {
+  color: #bed2e9;
+  font-size: 12px;
+}
+
+.help-desk-close {
+  width: 36px;
+  height: 36px;
+  color: #dceafb;
+  cursor: pointer;
+}
+
+.help-desk-transcript {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #475569 transparent;
+}
+
+.help-desk-message {
+  align-self: flex-start;
+  max-width: 94%;
+  padding: 10px 12px;
+  border: 1px solid #93c5fd24;
+  border-radius: 4px 14px 14px;
+  background: #1a2a44;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.help-desk-message.is-user {
+  align-self: flex-end;
+  border-color: #93c5fd38;
+  border-radius: 14px 4px 14px 14px;
+  background: #1e3a67;
+}
+
+.help-desk-message a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 7px;
+  color: #a5e5fc;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.help-desk-message small {
+  display: block;
+  margin-top: 6px;
+  color: #b1c3db;
+  font-size: 11px;
+}
+
+.help-desk-pending {
+  color: #b1c3db;
+}
+
+.help-desk-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 14px 12px;
+}
+
+.help-desk-suggestions button {
+  padding: 5px 10px;
+  border: 1px solid #7dd3fc50;
+  border-radius: 999px;
+  background: #122641;
+  color: #c6edff;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.help-desk-form {
+  display: grid;
+  gap: 7px;
+  padding: 12px;
+  border-top: 1px solid #94a3b837;
+}
+
+.help-desk-form > p {
+  color: #b1c3db;
+  font-size: 11px;
+}
+
+.help-desk-form .help-desk-error {
+  color: #fda4af;
+  font-size: 12px;
+}
+
+.help-desk-compose {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.help-desk-compose input,
+.help-desk-compose button {
+  min-height: 42px;
+  border-radius: 11px;
+}
+
+.help-desk-compose input {
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #94a3b84f;
+  background: #0b1526;
+  color: #f8fafc;
+  font-size: 16px;
+}
+
+.help-desk-compose input::placeholder {
+  color: #a6b5ca;
+  font-size: 13px;
+  opacity: 1;
+}
+
+.help-desk-compose button {
+  width: 42px;
+}
+
+.help-desk-compose button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.help-desk :is(button, input, a):focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 2px;
+}
+
+.help-desk button:hover:not(:disabled) {
+  filter: brightness(1.2);
+}
+
+.help-desk-close:hover {
+  background: #94a3b834;
+}
+
+@media (max-height: 430px) {
+  .help-desk-panel {
+    height: min(360px, calc(100dvh - max(16px, env(safe-area-inset-bottom)) - 58px));
+  }
+
+  .help-desk-suggestions {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .help-desk-suggestions button {
+    flex: none;
+  }
+}

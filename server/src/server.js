@@ -14,6 +14,7 @@ const userRoutes = require("./routes/userRoutes");
 const sellerRoutes = require("./routes/sellerRoutes");
 const trafficRoutes = require("./routes/trafficRoutes");
 const settingsRoutes = require("./routes/settingsRoutes");
+const helpDeskRoutes = require("./routes/helpDeskRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -75,6 +76,7 @@ app.use("/api/cart", cartRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/traffic", trafficRoutes);
 app.use("/api/settings", settingsRoutes);
+app.use("/api/help-desk", helpDeskRoutes);
 
 app.use((err, _req, res, _next) => {
   if (err?.type === "entity.too.large") {

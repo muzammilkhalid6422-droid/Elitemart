@@ -178,23 +178,29 @@ const ProductDetails = () => {
 
       <section className="product-detail-grid">
         <div className="product-detail-media">
-          <button
-            type="button"
-            className="product-gallery-nav previous"
-            aria-label="Previous image"
-            onClick={() => setActiveImage((current) => (current === 0 ? galleryImages.length - 1 : current - 1))}
-          >
-            <ChevronLeft size={22} />
-          </button>
-          <img src={galleryImages[activeImage] || FALLBACK_IMAGE} alt={product.name} />
-          <button
-            type="button"
-            className="product-gallery-nav next"
-            aria-label="Next image"
-            onClick={() => setActiveImage((current) => (current + 1) % galleryImages.length)}
-          >
-            <ChevronRight size={22} />
-          </button>
+          <div className="product-gallery-preview">
+            <img src={galleryImages[activeImage] || FALLBACK_IMAGE} alt={product.name} />
+            {galleryImages.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  className="product-gallery-nav previous"
+                  aria-label="Previous image"
+                  onClick={() => setActiveImage((current) => (current === 0 ? galleryImages.length - 1 : current - 1))}
+                >
+                  <ChevronLeft size={22} />
+                </button>
+                <button
+                  type="button"
+                  className="product-gallery-nav next"
+                  aria-label="Next image"
+                  onClick={() => setActiveImage((current) => (current + 1) % galleryImages.length)}
+                >
+                  <ChevronRight size={22} />
+                </button>
+              </>
+            )}
+          </div>
           <div className="product-gallery-thumbs">
             {visibleThumbs.map((image, index) => (
               <button
@@ -224,7 +230,9 @@ const ProductDetails = () => {
           </div>
           <h2>PKR {Number(product.price || 0).toLocaleString("en-PK")}</h2>
 
-          <p>{product.description || product.shortDesc || "No description added yet."}</p>
+          <p className="product-detail-description">
+            {product.description || product.shortDesc || "No description added yet."}
+          </p>
 
           <div className="product-detail-meta-grid">
             <article>

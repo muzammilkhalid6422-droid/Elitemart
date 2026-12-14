@@ -2,6 +2,7 @@ import { Outlet, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Sidebar from "./Sidebar";
 import Topbar from "./Topbar";
+import HelpDesk from "../support/HelpDesk";
 import { getProfile } from "../../services/authService";
 import { clearAuthSession, getRoleSession, setActiveSession } from "../../utils/authSession";
 import "./SellerLayout.css";
@@ -88,6 +89,7 @@ const SellerLayout = () => {
           </main>
         </div>
       </div>
+      {restoredSession?.user.role === "seller" && restoredSession.user.isApproved !== false && <HelpDesk role="seller" />}
     </div>
   );
 };

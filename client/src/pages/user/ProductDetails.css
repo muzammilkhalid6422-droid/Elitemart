@@ -1,9 +1,10 @@
 .product-detail-page {
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  max-width: 100%;
-  overflow-x: hidden;
+  gap: clamp(16px, 2vw, 24px);
+  width: min(100%, 1240px);
+  margin-inline: auto;
+  overflow-wrap: anywhere;
 }
 
 .product-detail-topbar {
@@ -46,6 +47,12 @@
   flex: 0 0 auto;
 }
 
+.product-detail-top-actions svg,
+.product-detail-actions svg,
+.product-review-form button svg {
+  flex: none;
+}
+
 .product-detail-top-actions button {
   display: inline-flex;
   min-height: 40px;
@@ -78,6 +85,7 @@
   right: 18px;
   bottom: 18px;
   z-index: 80;
+  max-width: calc(100% - 36px);
   padding: 12px 18px;
   border-radius: 14px;
   background: linear-gradient(135deg, #0ea5e9, #2563eb);
@@ -87,8 +95,8 @@
 
 .product-detail-grid {
   display: grid;
-  grid-template-columns: minmax(280px, 1fr) minmax(300px, 0.95fr);
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: clamp(16px, 2vw, 24px);
   align-items: start;
 }
 
@@ -96,6 +104,7 @@
 .product-detail-info,
 .product-reviews-panel,
 .product-detail-benefit-strip {
+  min-width: 0;
   border: 1px solid rgba(56, 189, 248, 0.24);
   border-radius: 22px;
   background:
@@ -107,37 +116,34 @@
 }
 
 .product-detail-media {
-  position: relative;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  gap: 18px;
+  gap: clamp(10px, 1.4vw, 16px);
+  padding: clamp(12px, 1.8vw, 22px);
+}
+
+.product-gallery-preview {
+  position: relative;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  height: clamp(420px, 42vw, 540px);
-  min-height: 0;
-  padding: 24px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 16px;
+  background: #08111f;
 }
 
 .product-detail-media img {
   width: 100%;
   height: 100%;
-  min-height: 0;
-  object-fit: cover;
-  object-position: top center;
   display: block;
-  border-radius: 18px;
 }
 
-.product-detail-media > img {
-  min-height: 0;
-  height: 100%;
-  max-height: 560px;
-  border: 1px solid rgba(148, 163, 184, 0.12);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+.product-gallery-preview img {
+  object-fit: contain;
 }
 
 .product-gallery-nav {
   position: absolute;
-  top: 45%;
+  top: 50%;
+  transform: translateY(-50%);
   z-index: 2;
   display: grid;
   width: 44px;
@@ -151,22 +157,23 @@
 }
 
 .product-gallery-nav.previous {
-  left: 18px;
+  left: 10px;
 }
 
 .product-gallery-nav.next {
-  right: 18px;
+  right: 10px;
 }
 
 .product-gallery-thumbs {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
+  gap: clamp(6px, 1vw, 12px);
 }
 
 .product-gallery-thumbs button {
   overflow: hidden;
-  height: 78px;
+  min-width: 0;
+  height: clamp(42px, 7vw, 76px);
   border: 1px solid rgba(148, 163, 184, 0.16);
   border-radius: 12px;
   background: rgba(15, 23, 42, 0.72);
@@ -180,7 +187,7 @@
 }
 
 .product-gallery-thumbs img {
-  border-radius: 0;
+  object-fit: cover;
 }
 
 .product-gallery-more {
@@ -191,16 +198,14 @@
 }
 
 .product-detail-info {
-  min-width: 0;
-  padding: 28px;
+  padding: clamp(16px, 2.5vw, 32px);
 }
 
 .product-detail-category {
-  display: inline-flex;
-  min-height: 30px;
-  align-items: center;
-  padding: 0 13px;
-  border-radius: 999px;
+  display: inline-block;
+  max-width: 100%;
+  padding: 7px 12px;
+  border-radius: 12px;
   background: rgba(16, 185, 129, 0.14);
   color: #34d399;
   font-size: 12px;
@@ -210,14 +215,13 @@
 .product-detail-info h1 {
   margin-top: 14px;
   color: #f8fafc;
-  font-size: clamp(32px, 4vw, 48px);
-  font-weight: 950;
-  line-height: 1.05;
+  font-size: clamp(26px, 3.4vw, 46px);
+  font-weight: 850;
+  line-height: 1.13;
 }
 
 .product-detail-rating-line,
 .product-detail-stars,
-.product-detail-actions,
 .product-reviews-head span,
 .product-review-meta {
   display: flex;
@@ -225,12 +229,14 @@
 }
 
 .product-detail-rating-line {
+  flex-wrap: wrap;
   gap: 8px;
   margin: 14px 0;
   color: rgba(226, 232, 240, 0.72);
 }
 
 .product-detail-stars {
+  flex: none;
   gap: 3px;
 }
 
@@ -239,41 +245,38 @@
 }
 
 .product-detail-info h2 {
-  margin-bottom: 18px;
+  margin-bottom: 14px;
   color: #22d3ee;
-  font-size: 32px;
-  font-weight: 950;
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 850;
 }
 
-.product-detail-info > p {
-  margin-bottom: 24px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-  font-size: clamp(13px, 1.2vw, 16px);
+.product-detail-description {
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  color: #cbd5e1;
+  font-size: clamp(14px, 1.3vw, 16px);
+  line-height: 1.7;
+  white-space: pre-line;
 }
 
 .product-detail-meta-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0;
-  margin-bottom: 24px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
 .product-detail-meta-grid article {
   display: grid;
-  grid-template-columns: 24px 1fr;
-  gap: 11px;
-  min-width: 0;
-  padding: 0 18px 20px 0;
-}
-
-.product-detail-meta-grid article:nth-child(even) {
-  padding-left: 18px;
-  border-left: 1px solid rgba(148, 163, 184, 0.14);
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  padding: clamp(9px, 1.1vw, 14px);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 12px;
+  background: rgba(8, 17, 31, 0.58);
 }
 
 .product-detail-meta-grid svg {
@@ -292,7 +295,6 @@
 
 .product-detail-meta-grid strong {
   margin-top: 5px;
-  overflow-wrap: anywhere;
   color: #e5e7eb;
   font-size: 13px;
 }
@@ -307,7 +309,7 @@
 
 .product-detail-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 20px;
 }
@@ -339,23 +341,13 @@
 }
 
 .product-detail-actions button {
-  padding: 0 18px;
-}
-
-.product-detail-info p {
-  max-width: 100%;
-  color: rgba(226, 232, 240, 0.72);
-  line-height: 1.8;
-  overflow-wrap: anywhere;
-  word-break: break-word;
+  padding: 8px clamp(8px, 1.4vw, 18px);
 }
 
 .product-detail-mini-benefits {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
-  overflow: hidden;
-  margin-top: 18px;
   border: 1px solid rgba(148, 163, 184, 0.13);
   border-radius: 18px;
   background: rgba(15, 23, 42, 0.54);
@@ -370,7 +362,10 @@
 }
 
 .product-detail-mini-benefits article {
-  padding: 15px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: clamp(9px, 1.2vw, 15px);
   border-right: 1px solid rgba(148, 163, 184, 0.13);
 }
 
@@ -408,26 +403,21 @@
 .product-detail-benefit-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0;
-  padding: 18px 24px;
+  gap: 12px;
+  padding: clamp(12px, 1.6vw, 20px);
 }
 
 .product-detail-benefit-strip article {
-  justify-content: center;
-  padding: 0 18px;
-  border-right: 1px solid rgba(148, 163, 184, 0.14);
-}
-
-.product-detail-benefit-strip article:last-child {
-  border-right: 0;
+  padding: 10px;
 }
 
 .product-reviews-panel {
-  padding: 22px;
+  padding: clamp(16px, 2vw, 24px);
 }
 
 .product-reviews-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
@@ -449,7 +439,7 @@
 
 .product-review-form {
   display: grid;
-  grid-template-columns: 160px 1fr auto;
+  grid-template-columns: minmax(0, 160px) minmax(0, 1fr) auto;
   gap: 12px;
   margin-bottom: 18px;
   padding: 14px;
@@ -462,6 +452,7 @@
   display: flex;
   flex-direction: column;
   gap: 7px;
+  min-width: 0;
   color: rgba(226, 232, 240, 0.72);
   font-size: 13px;
   font-weight: 800;
@@ -474,7 +465,15 @@
   border-radius: 12px;
   background: rgba(8, 13, 30, 0.8);
   color: #f8fafc;
-  outline: 0;
+}
+
+.product-detail-page :is(button, select, textarea):focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.product-detail-page button:hover:not(:disabled) {
+  filter: brightness(1.16);
 }
 
 .product-review-form select {
@@ -505,7 +504,7 @@
 
 .product-review-card {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 12px;
   padding: 14px;
   border: 1px solid rgba(148, 163, 184, 0.14);
@@ -540,11 +539,9 @@
 }
 
 @media (max-width: 900px) {
-  .product-detail-topbar,
   .product-detail-grid,
-  .product-review-form,
-  .product-detail-benefit-strip {
-    grid-template-columns: 1fr;
+  .product-review-form {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .product-detail-topbar {
@@ -553,71 +550,49 @@
   }
 
   .product-detail-top-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    flex-wrap: wrap;
   }
 
-  .product-detail-media {
-    height: 390px;
-    padding: 16px;
+  .product-gallery-preview {
+    max-height: 440px;
   }
 
-  .product-detail-media > img {
-    min-height: 0;
-  }
-
-  .product-gallery-thumbs {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .product-gallery-thumbs button {
-    height: 64px;
-  }
-
-  .product-detail-meta-grid,
-  .product-detail-actions,
-  .product-detail-mini-benefits {
-    grid-template-columns: 1fr;
-  }
-
-  .product-detail-meta-grid article,
-  .product-detail-meta-grid article:nth-child(even) {
-    padding: 0 0 16px;
-    border-left: 0;
+  .product-detail-benefit-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .product-review-form button {
     width: 100%;
   }
-
-  .product-detail-mini-benefits article,
-  .product-detail-benefit-strip article {
-    border-right: 0;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-  }
-
-  .product-detail-mini-benefits article:last-child,
-  .product-detail-benefit-strip article:last-child {
-    border-bottom: 0;
-  }
 }
 
 @media (max-width: 560px) {
   .product-detail-breadcrumb {
-    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 12px;
   }
 
-  .product-detail-top-actions {
-    grid-template-columns: 1fr;
+  .product-detail-breadcrumb svg {
+    width: 10px;
   }
 
-  .product-detail-info,
-  .product-reviews-panel {
-    padding: 18px;
+  .product-detail-top-actions button {
+    padding-inline: 12px;
+    font-size: 13px;
   }
 
-  .product-detail-media {
-    height: 350px;
+  .product-detail-benefit-strip {
+    gap: 6px;
+  }
+
+  .product-detail-benefit-strip article {
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px;
+  }
+
+  .product-detail-benefit-strip svg {
+    width: 19px;
   }
 
   .product-gallery-nav {

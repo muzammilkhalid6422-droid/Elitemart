@@ -1,6 +1,7 @@
 import { Outlet, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import UserNavbar from "./UserNavbar";
+import HelpDesk from "../support/HelpDesk";
 import { clearAuthSession, getRoleSession, setActiveSession } from "../../utils/authSession";
 
 
@@ -43,6 +44,7 @@ const UserLayout = () => {
       <div className="user-layout-content p-6">
         <Outlet />
       </div>
+      {restoredSession?.user.role === "user" && <HelpDesk role="user" />}
      
     </div>
   );

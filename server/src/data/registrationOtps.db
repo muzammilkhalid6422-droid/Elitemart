@@ -1,6 +1,11 @@
 {"email":"muzammilkhalid1625@gmail.com","role":"user","otpHash":"$2a$10$UaEGLSp8OQFpNVMgvPv.IeEaeDe2w/.Xl/gsdrss/Was9D7pKRZQa","expiresAt":"2026-05-10T05:50:27.444Z","_id":"LrKYrje6zuGrfPqB","createdAt":{"$$date":1778391627444},"updatedAt":{"$$date":1778391627444}}
+{"email":"mf5128820@gmail.com","role":"user","otpHash":"$2a$10$4HQ02hBSexAmmsCLNvkuiOJrpUDjZouxO9aBAdEHVGOmcpu2kJn3O","expiresAt":"2026-10-21T15:32:38.529Z","_id":"O6H6hiQEQGzD09Xt","createdAt":{"$$date":1792338550412},"updatedAt":{"$$date":1792596158529}}
+{"email":"mf51288210@gmail.com","role":"user","otpHash":"$2a$10$0vRrqC9ftY1EXcLZdWlSyehZ6a1xShxikjobTogi9KWmPQ6JYI35q","expiresAt":"2026-10-21T15:30:09.931Z","_id":"XDcJr9Cj1IAEimxS","createdAt":{"$$date":1792596009931},"updatedAt":{"$$date":1792596009931}}
 {"email":"muzammilkhalid4526@gmail.com","role":"seller","otpHash":"$2a$10$/ad/St.ieBMg4ZZNDEYehuGdzr796QA4vQP8foJjHZnPXbHDwkkq2","expiresAt":"2026-10-07T18:22:34.803Z","_id":"kGxdF15m5bvvIBXf","createdAt":{"$$date":1791396754804},"updatedAt":{"$$date":1791396754804}}
 {"email":"aliyanaslam600@gmail.com","role":"user","otpHash":"$2a$10$2ze2FbRkRqm/eqRH4bYx3ebTIFFA3P4gs6JVpyGeGhvOevtblo/OK","expiresAt":"2026-10-08T18:21:02.680Z","_id":"ulgFx1p1y15hwpUS","createdAt":{"$$date":1791477245295},"updatedAt":{"$$date":1791483062680}}
 {"email":"aslam600@gmail.com","role":"user","otpHash":"$2a$10$VPiISzVl2y27rcOlY44xt.FBfu5ssZsYmXXG.5ZU.DSyBWUo8a9ZK","expiresAt":"2026-10-08T18:16:33.620Z","_id":"vRbR577mFaTjJ6EY","createdAt":{"$$date":1791482421469},"updatedAt":{"$$date":1791482793637}}
-{"email":"khadija22@gmail.com","role":"user","otpHash":"$2a$10$c3MV.NnfWjgS4QKBpISBwuu/ATtCQfwknbFEg6bu2KOjUTzRG/zTW","expiresAt":"2026-10-11T12:50:10.325Z","_id":"w2WxXO2yiFpzwNVp","createdAt":{"$$date":1791721134069},"updatedAt":{"$$date":1791722410326}}
 {"$$indexCreated":{"fieldName":"email","unique":true,"sparse":false}}
+{"email":"kulfi4040@gmail.com","role":"user","otpHash":"$2a$10$qv6xgBUCSiX/UDfj5TjLHuWF86Mo9hxRL9/1SN/jrFYP1QvIHYSGK","expiresAt":"2026-12-14T04:14:43.497Z","_id":"Y3Qo26cVJH7g6Enl","createdAt":{"$$date":1797221083497},"updatedAt":{"$$date":1797221083497}}
+{"$$deleted":true,"_id":"Y3Qo26cVJH7g6Enl"}
+{"email":"alemoazzam1@gmail.com","role":"seller","otpHash":"$2a$10$5saK7X8vFORYQO8u3EVFPeppI9EJn5s/izBgn3h4pdXlcww90OOxC","expiresAt":"2026-12-14T04:18:43.366Z","_id":"gxJcw0NLCzC2aNgF","createdAt":{"$$date":1797221323367},"updatedAt":{"$$date":1797221323367}}
+{"$$deleted":true,"_id":"gxJcw0NLCzC2aNgF"}

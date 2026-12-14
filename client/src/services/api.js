@@ -1,10 +1,17 @@
 import axios from "axios";
+import { getRoleSession } from "../utils/authSession";
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
 });
 
 api.interceptors.request.use((config) => {
+  if (config.authRole) {
+    const token = getRoleSession(config.authRole)?.token;
+    if (token) config.headers.Authorization = `Bearer ${token}`;
+    return config;
+  }
+
   const url = config.url || "";
   const activeRole = localStorage.getItem("activeAuthRole");
   const roleToken =
